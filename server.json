@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.toolcrew/pricing",
+  "title": "Toolcrew: AI receptionist and voice agent pricing",
+  "description": "AI receptionist and voice agent prices: the full monthly bill at your call volume, for 41 vendors.",
+  "version": "1.0.0",
+  "websiteUrl": "https://toolcrew.app/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.toolcrew.app/mcp"
+    }
+  ]
+}
