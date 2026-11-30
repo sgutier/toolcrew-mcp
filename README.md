@@ -21,7 +21,7 @@ Real prices for AI receptionists and AI voice agent platforms, inside your AI as
 claude mcp add --transport http toolcrew https://mcp.toolcrew.app/mcp
 ```
 
-**Cursor, VS Code and other clients:**
+**Cursor:** add this to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project:
 
 ```json
 {
@@ -33,12 +33,28 @@ claude mcp add --transport http toolcrew https://mcp.toolcrew.app/mcp
 }
 ```
 
+**VS Code:** add this to `~/.copilot/mcp-config.json`, or `.mcp.json` in your workspace:
+
+```json
+{
+  "mcpServers": {
+    "toolcrew": {
+      "type": "http",
+      "url": "https://mcp.toolcrew.app/mcp"
+    }
+  }
+}
+```
+
+**Other clients:** use the address above. Streamable HTTP, no sign-in.
+
 ## What you can ask
 
 - "What would an AI receptionist cost my dental practice at 450 calls a month?"
 - "Compare Rosie and Goodcall at 300 calls of 3 minutes."
 - "Which AI receptionists cost under $200 a month at 500 calls?"
 - "What does Vapi cost per minute once the AI and the phone line are added?"
+- "Which plan does Smith.ai need for 1,000 calls, and what is the bill?"
 
 ## Tools
 
@@ -46,8 +62,10 @@ claude mcp add --transport http toolcrew https://mcp.toolcrew.app/mcp
 |---|---|---|
 | `list_vendors` | Every vendor with starting price, billing model, languages and the date last checked | none |
 | `get_vendor` | One vendor's pricing facts | `id` |
-| `compare_vendors` | Two vendors side by side with the monthly bill at a volume | `a`, `b`, and either `calls` or `minutes`; optional `avg_minutes` |
-| `estimate_cost` | Vendors ranked by monthly bill at a volume, lowest first | either `calls` or `minutes`; optional `avg_minutes` |
+| `compare_vendors` | Two vendors side by side with the monthly bill at a volume | `a`, `b`; optional `calls` or `minutes`, `avg_minutes` |
+| `estimate_cost` | Vendors ranked by monthly bill at a volume, lowest first | either `calls` or `minutes`; optional `avg_minutes`; optional `type` (`ai_receptionist`, `platform_for_developers`, `answering_service`); optional `limit` (default 10, maximum 50) |
+
+A volume is `calls` or `minutes` a month, not both. Without a volume, `compare_vendors` uses 300 calls of 3 minutes.
 
 All four are read-only.
 
