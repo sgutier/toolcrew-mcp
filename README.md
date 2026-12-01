@@ -67,6 +67,8 @@ claude mcp add --transport http toolcrew https://mcp.toolcrew.app/mcp
 
 A volume is `calls` or `minutes` a month, not both. Without a volume, `compare_vendors` uses 300 calls of 3 minutes.
 
+`estimate_cost` and `compare_vendors` take an optional `require_hipaa` (true or false); each bill then says whether a BAA is included, needs a higher plan, adds a HIPAA add-on as its own line, is only on an unpriced plan, or is not confirmed. `get_vendor` returns a `hipaa` object with what the vendor's own pages state (`states_hipaa`, `signs_baa`, `baa_min_plan`, `baa_cost`, `evidence_url`, `last_checked`).
+
 All four are read-only.
 
 ## The data
