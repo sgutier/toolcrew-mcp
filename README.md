@@ -2,7 +2,7 @@
 
 Real prices for AI receptionists and AI voice agent platforms, inside your AI assistant.
 
-[Toolcrew](https://toolcrew.app) reads the pricing page of 41 vendors every day and works out the full monthly bill at a given call volume, including the charges an advertised price leaves out. This MCP server gives that data to any assistant that supports the Model Context Protocol.
+[Toolcrew](https://toolcrew.app) reads the pricing page of 39 vendors every day and works out the full monthly bill at a given call volume, including the charges an advertised price leaves out. This MCP server gives that data to any assistant that supports the Model Context Protocol.
 
 - **Address:** `https://mcp.toolcrew.app/mcp`
 - **Transport:** Streamable HTTP
